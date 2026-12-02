@@ -1,0 +1,9 @@
+[Unit]
+Description=Canvas Gemini browser
+[Service]
+Environment=DISPLAY=:0
+ExecStart=%h/.local/share/canvas-gemini/firefox/firefox --no-remote --profile %h/.local/share/canvas-gemini/profile --remote-debugging-port 19228 https://gemini.google.com/app
+Restart=on-failure
+RestartSec=5
+[Install]
+WantedBy=default.target

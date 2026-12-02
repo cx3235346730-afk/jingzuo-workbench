@@ -1,0 +1,20 @@
+{
+  "name": "jingzuo-tk-seller-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "login": "node --env-file=.env worker.mjs --login",
+    "check": "node --env-file=.env worker.mjs --check",
+    "start": "node --env-file=.env worker.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.65.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.0"
+  }
+}

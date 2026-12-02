@@ -1,0 +1,19 @@
+.strip { display: flex; flex: 0 0 auto; gap: 8px; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; padding: 6px 1px 3px; scrollbar-width: thin; }
+.textItem { flex: 0 0 116px; min-width: 0; }
+.textThumbnail { display: flex; flex-direction: column; gap: 3px; width: 100%; height: 46px; padding: 5px 8px; text-align: left; color: var(--canvas-ink); background: var(--canvas-soft); border: 1px solid var(--canvas-border); border-radius: 7px; }
+.textThumbnail:hover { border-color: var(--canvas-muted); }
+.textTitle { display: flex; align-items: center; gap: 4px; width: 100%; font-size: 11px; line-height: 14px; }
+.textTitle svg { flex: none; color: var(--canvas-muted); }
+.textTitle strong, .textExcerpt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.textExcerpt { max-width: 100%; color: var(--canvas-muted); font-size: 11px; line-height: 15px; }
+.item { position: relative; flex: 0 0 46px; width: 46px; height: 46px; }
+.thumbnail { position: relative; display: block; width: 46px; height: 46px; overflow: hidden; border: 1px solid var(--canvas-border); border-radius: 7px; background: var(--canvas-soft); }
+.thumbnail img { width: 100%; height: 100%; object-fit: contain; }
+.editRole { position: absolute; inset: auto 0 0; padding: 1px 0; background: #141414ce; color: #fff; font-size: 10px; line-height: 14px; text-align: center; }
+.thumbnail span { position: absolute; top: 2px; left: 2px; min-width: 14px; height: 14px; padding: 0 3px; border-radius: 4px; background: #111c; color: #fff; font-size: 10px; line-height: 14px; text-align: center; }
+.item[draggable="true"] { cursor: grab; }
+.item[draggable="true"]:active { cursor: grabbing; }
+.actions { position: absolute; z-index: 2; right: 1px; bottom: 1px; display: flex; gap: 1px; opacity: 0; transition: opacity .15s; }
+.item:hover .actions, .item:focus-within .actions { opacity: 1; }
+.actions button { display: grid; width: 18px; height: 18px; place-items: center; padding: 0; border-radius: 4px; background: #171717df; color: #fff; }
+@media (pointer: coarse) { .actions { opacity: 1; } .actions button { width: 22px; height: 22px; } }

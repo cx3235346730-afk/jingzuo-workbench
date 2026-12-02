@@ -1,0 +1,134 @@
+/* Governing visual system: the user's navy / violet / blue Studio reference. */
+:root {
+  --studio-bg: #f5f6fc;
+  --studio-surface: #ffffff;
+  --studio-ink: #182033;
+  --studio-muted: #5f6a80;
+  --studio-border: #dce1ed;
+  --studio-soft: #edf0f8;
+  --studio-accent: #6550ba;
+  --studio-accent-soft: #ece8fc;
+  --studio-sidebar: #f1f3fa;
+  --studio-gradient: linear-gradient(105deg, #b389f5, #5997ef);
+  --studio-highlight: linear-gradient(105deg, #8053ce, #3874ce);
+  --studio-action-ink: #131b2d;
+  --studio-font: "Studio Manrope", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --background: var(--studio-bg);
+  --foreground: var(--studio-ink);
+  --card: var(--studio-surface);
+  --card-foreground: var(--studio-ink);
+  --popover: var(--studio-surface);
+  --popover-foreground: var(--studio-ink);
+  --primary: #6550ba;
+  --primary-foreground: #ffffff;
+  --secondary: var(--studio-soft);
+  --secondary-foreground: var(--studio-ink);
+  --muted: var(--studio-soft);
+  --muted-foreground: var(--studio-muted);
+  --accent: var(--studio-accent-soft);
+  --accent-foreground: var(--studio-accent);
+  --border: var(--studio-border);
+  --input: var(--studio-border);
+  --ring: #8d76df;
+  --sidebar: var(--studio-sidebar);
+  --sidebar-foreground: var(--studio-ink);
+  --sidebar-border: var(--studio-border);
+  --sidebar-accent: var(--studio-accent-soft);
+  --sidebar-accent-foreground: var(--studio-ink);
+  --qyh-brand-accent: var(--studio-accent);
+  --qyh-brand-accent-ink: #ffffff;
+  --qyh-brand-gradient: var(--studio-gradient);
+  --radius: .75rem;
+}
+.dark {
+  --studio-bg: #0c1017;
+  --studio-surface: #141923;
+  --studio-ink: #f4f5fa;
+  --studio-muted: #a4adbd;
+  --studio-border: #2b3240;
+  --studio-soft: #1b2230;
+  --studio-accent: #b69aef;
+  --studio-accent-soft: #28253d;
+  --studio-sidebar: #10151e;
+  --studio-highlight: var(--studio-gradient);
+  --primary: #b69aef;
+  --primary-foreground: #161127;
+  --ring: #b69aef;
+}
+body { background: var(--studio-bg); color: var(--studio-ink); font-family: var(--studio-font); }
+body::selection { background: var(--studio-accent-soft); color: var(--studio-ink); }
+.studio-app { --studio-site-height: 72px; --studio-rail-width: 240px; font-family: var(--studio-font); background: var(--studio-bg); }
+.studio-app::before { content: ""; position: fixed; top: 0; right: 0; left: var(--studio-rail-width); height: 560px; pointer-events: none; background: radial-gradient(ellipse at 66% -12%, #7872d220, transparent 64%), radial-gradient(ellipse at 14% 0, #8c59c10d, transparent 50%); }
+.studio-app .studio-sidebar { padding: 30px 28px 24px; background: var(--studio-sidebar); border-color: var(--studio-border); }
+.studio-app .studio-space-label { padding: 0 12px; margin-bottom: 22px; font-size: 18px; font-weight: 650; letter-spacing: 0; }
+.studio-space-label small { font-size: 12px; font-weight: 400; letter-spacing: 0; line-height: 1.6; }
+.studio-app .studio-new { min-height: 48px; border: 1px solid var(--studio-border); border-radius: 11px; background: #f2f1fc; color: #171d30; font-size: 13px; margin-bottom: 22px; }
+.studio-app .studio-new:hover { background: #ffffff; filter: none; }
+.studio-app .studio-nav-item { position: relative; min-height: 48px; margin-bottom: 4px; padding: 12px 16px; border-radius: 11px; color: var(--studio-muted); font-size: 13px; }
+.studio-app .studio-nav-item svg { width: 19px; height: 19px; }
+.studio-app .studio-nav-item.is-active { background: var(--studio-soft); color: var(--studio-ink); }
+.studio-app .studio-nav-item.is-active > svg { color: var(--studio-accent); }
+.studio-app .studio-nav-item.is-active::after { left: 0; width: 3px; height: 25px; border-radius: 3px; background: var(--studio-gradient); }
+.studio-app .studio-nav-item:hover { background: var(--studio-soft); color: var(--studio-ink); }
+.studio-app .studio-sidebar-bottom { margin-top: auto; padding-top: 32px; }
+.studio-tool-menu { border-color: var(--studio-border); margin-top: 14px; padding-top: 8px; }
+.studio-tool-menu summary { padding-inline: 16px; font-size: 12px; }
+.studio-rail-recents { margin-top: 24px; border-color: var(--studio-border); }
+.studio-rail-recents > button { min-height: 38px; padding-inline: 16px; font-size: 11px; }
+.studio-app .studio-main { position: relative; max-width: 1440px; padding: 36px 32px 32px; }
+.studio-app .studio-main.studio-workbench-main { --studio-content-gutter: 32px; max-width: none; padding: 40px 0 32px; }
+.studio-app .studio-main.studio-library-main { --studio-content-gutter: 32px; max-width: none; padding-inline: 0; }
+.studio-library-main .studio-page-heading, .studio-library-main .studio-library-toolbar, .studio-library-main .studio-selection-area { margin-inline: var(--studio-content-gutter); }
+.studio-app .studio-main.studio-tool-main { padding-top: 24px; }
+.studio-app .studio-page-heading h1 { letter-spacing: -.035em; font-weight: 700; font-size: clamp(30px, 3.3vw, 48px); }
+.studio-app .studio-heading-dot { color: var(--studio-accent); }
+.studio-app .studio-button { min-height: 44px; border-radius: 10px; font-size: 13px; transition: background .18s, border-color .18s, filter .18s; }
+.studio-app .studio-button.primary, .studio-app .qyh-chat-composer button[aria-label="发送"] { background: var(--studio-gradient); color: var(--studio-action-ink); border-color: transparent; }
+.studio-app .studio-button.primary:hover { background: var(--studio-gradient); filter: brightness(1.06); }
+.studio-app .studio-button.secondary { background: var(--studio-soft); color: var(--studio-ink); border-color: var(--studio-border); }
+.studio-app .studio-icon { border-radius: 9px; }
+.studio-app .studio-toggle.on { background: var(--studio-accent); }
+.studio-app .studio-settings-card { border: 1px solid var(--studio-border); border-radius: 16px; background: var(--studio-surface); padding: 24px; }
+.studio-app .studio-settings-title h2 { font-size: 17px; }
+.studio-app .studio-setting-row { padding-block: 20px; }
+.studio-app .studio-dialog { border: 1px solid var(--studio-border); border-radius: 18px; background: var(--studio-surface); box-shadow: 0 24px 80px #03071355; }
+.studio-app .studio-dialog::backdrop { background: #060a14aa; }
+.studio-app .studio-dialog-close { background: var(--studio-soft); border-radius: 9px; }
+.studio-app .studio-tool-picker button { min-height: 78px; border: 1px solid var(--studio-border); border-radius: 12px; background: var(--studio-soft); }
+.studio-app .studio-tool-picker button:hover { background: var(--studio-accent-soft); border-color: var(--studio-accent); }
+.studio-app .studio-tool-icon { color: var(--studio-accent); }
+.studio-app .studio-inline-search, .studio-app .studio-modal-search { border: 1px solid var(--studio-border); border-radius: 10px; background: var(--studio-surface); }
+.studio-app .studio-tool-surface { border: 1px solid var(--studio-border); border-radius: 16px; background: var(--studio-surface); }
+.studio-app .studio-tool-surface.studio-legacy-canvas { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.studio-app .studio-generator-config, .studio-app .studio-generator-empty, .studio-app .studio-job-card { border-radius: 12px; background: var(--studio-surface); border-color: var(--studio-border); }
+.studio-app .studio-upload-zone { border-radius: 12px; background: var(--studio-soft); border-color: var(--studio-border); }
+.studio-app .studio-generator-config > textarea, .studio-app .studio-generator-fields select { border-radius: 10px; background: var(--studio-bg); border-color: var(--studio-border); }
+.studio-app .studio-record-card { overflow: hidden; border-radius: 14px; border: 1px solid var(--studio-border); background: var(--studio-surface); }
+.studio-app .studio-tabs .is-active { background: transparent; color: var(--studio-ink); border-bottom-color: currentColor; font-weight: 600; }
+.studio-app .qyh-chat-composer { background: var(--studio-surface); border-radius: 22px; }
+.studio-app .qyh-chat-composer:focus-within { border-color: var(--studio-accent) !important; box-shadow: none !important; }
+.studio-app .studio-tool-surface button[data-video-action][data-preferred="true"] { background: var(--studio-gradient) !important; color: var(--studio-action-ink) !important; border-color: transparent; }
+.studio-app :focus-visible { outline-color: var(--studio-accent); }
+.studio-app ::selection { background: var(--studio-accent-soft); color: var(--studio-ink); }
+.visualflow-shell { font-family: var(--studio-font); }
+.visualflow-shell > aside { background: var(--studio-sidebar); }
+.visualflow-shell header { background: var(--studio-surface); }
+.visualflow-shell input, .visualflow-shell textarea, .visualflow-shell select { border-radius: 9px; }
+@media (min-width: 1001px) and (max-width: 1280px) { .studio-app { --studio-rail-width: 216px; } .studio-app .studio-sidebar { padding-inline: 18px; } }
+@media (min-width: 1100px) and (max-height: 840px) { .studio-app .studio-main.studio-workbench-main { padding-top: 28px; } }
+@media (max-width: 1000px) {
+  .studio-app::before { left: 0; }
+  .studio-app .studio-sidebar { width: 260px; padding-inline: 22px; }
+  .studio-app .studio-main { padding-inline: 24px; }
+  .studio-app .studio-main.studio-workbench-main, .studio-app .studio-main.studio-library-main { --studio-content-gutter: 24px; padding-inline: 0; }
+}
+@media (max-width: 700px) {
+  .studio-app { --studio-site-height: 68px; }
+  .studio-app .studio-main { padding: 28px 18px; }
+  .studio-app .studio-main.studio-workbench-main, .studio-app .studio-main.studio-library-main { --studio-content-gutter: 18px; padding: 28px 0; }
+  .studio-app .studio-main.studio-tool-main { padding: 18px 12px; }
+  .studio-app .studio-settings-card { padding: 18px; }
+  .studio-app .studio-nav-item { min-height: 46px; }
+  .studio-app .studio-page-heading h1 { font-size: 31px; }
+}
+@media (prefers-reduced-motion: reduce) { .studio-app .studio-button { transition: none; } }

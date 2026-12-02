@@ -1,0 +1,90 @@
+# Dependencies (reinstalled inside Docker)
+node_modules
+pnpm-debug.log*
+npm-debug.log*
+yarn-debug.log*
+
+# Build output
+.next*
+out
+build
+dist
+
+# Git
+.git
+.gitignore
+
+# Environment files (pass via docker-compose env_file or runtime env vars)
+.env
+.env.local
+.env.*.local
+
+# Editor / OS
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Agent / AI tool configs (not needed at runtime)
+.claude
+.codex
+.cursor
+.windsurf
+.gemini
+.continue
+.amazonq
+.augment
+.opencode
+.aider.conf.yml
+.clinerules
+.windsurfrules
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+
+# Docs / research (large, not needed at runtime)
+docs
+scripts/*
+!scripts/restore-portable-bins.mjs
+!scripts/exfat-readlink-shim.cjs
+!scripts/compile-tvc-master-skill.mjs
+!scripts/compile-product-image-skills.mjs
+!scripts/run-video-generation.mjs
+
+# Provision private data and credentials separately on the server.
+.env*
+data
+.libtv
+**/.libtv
+public/generated-images
+public/workspace-assets
+portable-runtime
+temp
+tmp
+work
+backups
+*.log
+*.tar.gz
+deploy/cloud/cloud.env
+deploy/cloud/app.env
+deploy/cloud/access.txt
+deploy/local-tunnel/.runtime
+deploy/local-tunnel/.private
+.agents/*
+!.agents/skills
+.agents/skills/*
+!.agents/skills/jingzuo-tvc-master
+!.agents/skills/jingzuo-product-*
+
+# Docker files themselves (no need to copy into image)
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Misc
+*.tsbuildinfo
+README.md
+CHANGELOG.md
+LICENSE

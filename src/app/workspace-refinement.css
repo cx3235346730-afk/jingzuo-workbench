@@ -1,0 +1,45 @@
+/* Small refinements only: preserve the existing monochrome palette and layout. */
+.studio-app.is-canvas-fullscreen .studio-page-enter { transform: none; animation: none; }
+.studio-app.is-canvas-fullscreen .studio-feature-guide { display: none; }
+.studio-app .studio-new { border-radius: 7px; }
+.studio-app .studio-nav-item { border-radius: 6px; }
+.studio-app .studio-nav-item.is-active::after { left: 0; border-radius: 2px; }
+.studio-app .studio-search-trigger { border-radius: 7px; }
+.studio-app .studio-search-trigger kbd { background: var(--studio-bg); border-radius: 4px; }
+.studio-app .studio-button, .studio-app .studio-icon { border-radius: 6px; }
+.studio-app .studio-dialog { border-radius: 13px; }
+.studio-app .studio-dialog-close { border-radius: 50%; background: var(--studio-bg); }
+.studio-app .studio-tool-picker button { border-radius: 8px; }
+.studio-app .studio-inspiration-preview, .studio-app .studio-preview { border-radius: 8px; overflow: hidden; }
+.studio-app .studio-inline-search, .studio-app .studio-modal-search { border-radius: 7px; }
+.studio-app .studio-record-card { border-radius: 8px; }
+.studio-app .studio-settings-card { border-radius: 10px; }
+.studio-app .studio-tool-surface { border-radius: 9px; }
+.studio-app .studio-generator-config, .studio-app .studio-generator-empty, .studio-app .studio-job-card, .studio-app .story-overview, .studio-app .story-slide { border-radius: 8px; }
+.studio-app .studio-upload-zone { border-radius: 7px; }
+.studio-app .studio-generator-config > textarea, .studio-app .studio-generator-fields select { border-radius: 6px; }
+
+/* Match the workbench entry without changing chat behavior or the public homepage. */
+.studio-app .qyh-chat-composer { border-radius: 24px; padding: 16px; background: var(--studio-bg); border-color: var(--studio-border); box-shadow: 0 5px 20px #00000004; }
+.studio-app .qyh-chat-composer:focus-within { border-color: var(--studio-muted) !important; box-shadow: 0 0 0 3px var(--studio-soft) !important; }
+.studio-app .qyh-chat-composer-textarea { color: var(--studio-ink); padding: 5px 6px 12px; line-height: 1.8; }
+.studio-app .qyh-chat-composer-opening .qyh-chat-composer-textarea { min-height: 100px; }
+.studio-app .qyh-chat-composer-bar { gap: 12px; padding: 6px 0 0; }
+.studio-app .qyh-chat-composer-bar > div:last-child { flex-shrink: 0; }
+.studio-app .qyh-chat-composer button[aria-label="添加附件"], .studio-app .qyh-chat-composer button[aria-label="发送"], .studio-app .qyh-chat-composer button[aria-label="停止生成"] { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; box-shadow: none; }
+.studio-app .qyh-chat-composer button[aria-label="发送"] { background: var(--studio-ink); color: var(--studio-surface); transform: none; }
+.studio-app .qyh-chat-composer button[aria-label="发送"]:disabled { opacity: .45; }
+.studio-app .qyh-chat-composer button[aria-label="添加附件"] { background: transparent; border-color: var(--studio-border); }
+.studio-app .qyh-chat-composer button[aria-label="添加附件"]:hover { background: var(--studio-surface); border-color: var(--studio-muted); }
+/* Emphasize the action chosen in the workbench; neither action runs on handoff. */
+.studio-app .studio-tool-surface button[data-video-action][data-preferred="true"] { padding-inline: 24px; border: 1px solid var(--studio-ink); border-radius: 10px; background: var(--studio-ink) !important; color: var(--studio-surface) !important; text-decoration: none; box-shadow: none; }
+.studio-app .studio-tool-surface button[data-video-action][data-preferred="false"] { padding-inline: 16px; border: 1px solid var(--studio-border); border-radius: 10px; background: transparent !important; color: var(--studio-muted) !important; text-decoration: none; box-shadow: none; }
+.studio-app .studio-tool-surface button[data-video-action]:focus-visible { outline: 2px solid var(--studio-muted); outline-offset: 3px; }
+.studio-app .studio-tool-surface button[data-video-action][data-preferred="false"]:hover { background: var(--studio-soft) !important; color: var(--studio-ink) !important; }
+@media (max-width: 700px) {
+  .studio-app .qyh-chat-composer { border-radius: 20px; padding: 14px; }
+  .studio-app .qyh-chat-composer-textarea { font-size: 16px; }
+  .studio-app .qyh-chat-composer-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; }
+  .studio-app .qyh-chat-composer-tools { flex-wrap: wrap; }
+  .studio-app .qyh-chat-composer-bar > div:last-child { margin-left: auto; }
+}

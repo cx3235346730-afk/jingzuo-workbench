@@ -1,0 +1,42 @@
+.composer { flex: 1; min-width: 0; }
+.heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.hint { margin: 0; color: var(--studio-muted); font-size: 11px; line-height: 1.6; }
+.progress { color: var(--studio-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.card { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 166px; padding: 10px; border: 1px solid var(--studio-border); border-radius: 12px; background: var(--studio-surface); color: var(--studio-ink); text-align: left; transition: border-color .18s; }
+.card:focus-within { border-color: var(--studio-muted); }
+.cardHeading { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; }
+.cardLabel { display: inline-flex; align-items: center; gap: 5px; cursor: text; }
+.expand { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; margin: -5px -5px -5px 0; border-radius: 6px; color: var(--studio-muted); }
+.expand:hover:not(:disabled) { color: var(--studio-ink); background: var(--studio-soft); }
+.card .cardInput { flex: 1; display: block; width: 100%; height: 92px; min-height: 92px; padding: 4px 0; resize: vertical; overflow-y: auto; scrollbar-width: none; border: 0; border-radius: 4px; outline: none; background: transparent; color: var(--studio-ink); font-size: 13px; line-height: 1.75; }
+.card .cardInput::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.card .cardInput:focus, .card .cardInput:focus-visible { outline: none; box-shadow: none; }
+.card .cardInput::placeholder { color: var(--studio-muted); }
+.card[data-disabled="true"] { opacity: .5; }
+.expand:disabled, .cardInput:disabled { cursor: not-allowed; }
+.expand:focus-visible, .close:focus-visible, .done:focus-visible { outline: 2px solid var(--studio-muted); outline-offset: 3px; }
+.editorPortal { position: fixed; inset: 0; z-index: 150; color: var(--studio-ink); }
+.backdrop { position: absolute; inset: 0; background: #0008; }
+.editorPopup { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(720px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 24px; border: 1px solid var(--studio-border); border-radius: 20px; background: var(--studio-bg); box-shadow: 0 24px 90px #0005; text-align: left; }
+.editorHeading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.editorTitle { margin: 0; font-size: 18px; font-weight: 600; }
+.close { display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; color: var(--studio-muted); border-radius: 8px; }
+.close:hover { background: var(--studio-soft); color: var(--studio-ink); }
+.description { margin: 12px 0 22px; color: var(--studio-muted); font-size: 12px; line-height: 1.8; }
+.editorLabel { display: block; margin-bottom: 9px; font-size: 12px; }
+.editorInput { display: block; width: 100%; min-height: 220px; height: min(340px, 45dvh); max-height: 55dvh; resize: vertical; padding: 15px; border: 1px solid var(--studio-border); border-radius: 12px; outline: none; background: var(--studio-surface); color: var(--studio-ink); font: inherit; font-size: 14px; line-height: 1.8; }
+.editorInput:focus-visible { border-color: var(--studio-muted); box-shadow: 0 0 0 2px var(--studio-soft); }
+.editorInput::placeholder { color: var(--studio-muted); }
+.editorFooter { display: flex; align-items: center; justify-content: flex-end; margin-top: 16px; }
+.done { min-height: 40px; padding: 9px 22px; border-radius: 9px; background: var(--studio-ink); color: var(--studio-bg); font-size: 13px; font-weight: 500; }
+@media (max-width: 640px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .card { min-height: 186px; padding: 11px; }
+  .card .cardInput { min-height: 110px; height: 110px; font-size: 16px; }
+  .editorPopup { padding: 18px; border-radius: 16px; }
+  .editorTitle { font-size: 16px; }
+  .description { margin-bottom: 16px; }
+  .editorInput { min-height: 180px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }

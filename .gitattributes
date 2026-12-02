@@ -1,0 +1,15 @@
+# Auto-detect text files and normalise line endings to LF in the repo
+* text=auto
+# Shell scripts must always use LF, even on Windows
+*.sh text eol=lf
+# Batch files must always use CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+# Large website media is stored through Git LFS
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.mov filter=lfs diff=lfs merge=lfs -text
+*.webm filter=lfs diff=lfs merge=lfs -text
+*.gif filter=lfs diff=lfs merge=lfs -text
+public/portfolio/sources/qingyehui-originals/**/*.png filter=lfs diff=lfs merge=lfs -text
+public/portfolio/sources/qingyehui-originals/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+public/portfolio/sources/qingyehui-originals/**/*.jpeg filter=lfs diff=lfs merge=lfs -text

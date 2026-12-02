@@ -1,0 +1,13 @@
+{$SITE_DOMAIN} {
+  encode zstd gzip
+  header {
+    X-Content-Type-Options nosniff
+    Referrer-Policy same-origin
+    -Server
+  }
+  # Protect every page, AI API, record and uploaded asset before forwarding.
+  basic_auth {
+    {$WORKBENCH_USER} {$WORKBENCH_PASSWORD_HASH}
+  }
+  reverse_proxy app:3000
+}

@@ -1,0 +1,19 @@
+.settings { display: grid; gap: 12px; color: var(--canvas-ink); font-size: 12px; }
+.settings .field { min-width: 0; padding: 0; margin: 0; border: 0; }
+.field legend { display: flex; align-items: center; gap: 5px; margin-bottom: 8px; padding: 0; color: var(--canvas-muted); font-size: 12px; }
+.help { display: inline-flex; cursor: help; }
+.ratios, .choices, .counts { display: grid; gap: 7px; }
+.ratios { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.counts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.settings .field button { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 32px; padding: 6px; border: 1px solid var(--canvas-border); border-radius: 8px; background: transparent; color: var(--canvas-muted); font: inherit; text-align: center; }
+.settings .ratios button { flex-direction: column; gap: 3px; min-height: 62px; }
+.field button:hover:not(:disabled) { background: var(--canvas-soft); color: var(--canvas-ink); }
+.settings .field button[aria-pressed="true"] { border-color: var(--canvas-ink); background: var(--canvas-soft); color: var(--canvas-ink); }
+.field:disabled { opacity: .55; }
+.duration { display: grid; grid-template-columns: minmax(0, 1fr) 48px auto; align-items: center; gap: 7px; }
+.settings .duration input[type="range"] { width: 100%; min-width: 0; min-height: 24px; height: 24px; margin: 0; padding: 0; border: 0; background: transparent; accent-color: var(--studio-accent); cursor: pointer; }
+.settings .duration input[type="number"] { width: 48px; min-height: 26px; padding: 3px; border: 0; border-radius: 6px; background: var(--canvas-soft); color: var(--canvas-ink); font: inherit; text-align: center; appearance: textfield; }
+.duration input[type="number"]::-webkit-inner-spin-button, .duration input[type="number"]::-webkit-outer-spin-button { margin: 0; appearance: none; }
+.duration > span { color: var(--canvas-muted); }
+.duration small { grid-column: 1 / -1; color: var(--canvas-muted); font-size: 10px; }

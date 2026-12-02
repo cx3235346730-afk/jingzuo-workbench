@@ -1,0 +1,80 @@
+[
+  {
+    "id": "demo-creative",
+    "category": "creative",
+    "categoryLabel": "即兴创作",
+    "number": "01",
+    "cover": "/demo/creative.png",
+    "original": "/demo/creative.png",
+    "preview": "/demo/creative.png",
+    "sourceUrl": "/demo/creative.png",
+    "width": 640,
+    "height": 400,
+    "bytes": 17257
+  },
+  {
+    "id": "demo-detail",
+    "category": "detail",
+    "categoryLabel": "详情页",
+    "number": "01",
+    "cover": "/demo/detail.png",
+    "original": "/demo/detail.png",
+    "preview": "/demo/detail.png",
+    "sourceUrl": "/demo/detail.png",
+    "width": 640,
+    "height": 400,
+    "bytes": 16670
+  },
+  {
+    "id": "demo-product",
+    "category": "product",
+    "categoryLabel": "产品精修",
+    "number": "01",
+    "cover": "/demo/product.png",
+    "original": "/demo/product.png",
+    "preview": "/demo/product.png",
+    "sourceUrl": "/demo/product.png",
+    "width": 640,
+    "height": 400,
+    "bytes": 16803
+  },
+  {
+    "id": "demo-commerce",
+    "category": "commerce",
+    "categoryLabel": "电商主图",
+    "number": "01",
+    "cover": "/demo/commerce.png",
+    "original": "/demo/commerce.png",
+    "preview": "/demo/commerce.png",
+    "sourceUrl": "/demo/commerce.png",
+    "width": 640,
+    "height": 400,
+    "bytes": 17054
+  },
+  {
+    "id": "demo-fashion",
+    "category": "fashion",
+    "categoryLabel": "服装提取",
+    "number": "01",
+    "cover": "/demo/fashion.png",
+    "original": "/demo/fashion.png",
+    "preview": "/demo/fashion.png",
+    "sourceUrl": "/demo/fashion.png",
+    "width": 640,
+    "height": 400,
+    "bytes": 16892
+  },
+  {
+    "id": "demo-fabric",
+    "category": "fabric",
+    "categoryLabel": "面料展示",
+    "number": "01",
+    "cover": "/demo/fabric.png",
+    "original": "/demo/fabric.png",
+    "preview": "/demo/fabric.png",
+    "sourceUrl": "/demo/fabric.png",
+    "width": 640,
+    "height": 400,
+    "bytes": 16816
+  }
+]

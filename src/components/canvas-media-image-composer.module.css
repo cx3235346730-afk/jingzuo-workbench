@@ -1,0 +1,10 @@
+.modelLabel { display: flex; align-items: center; gap: 7px; min-width: 0; height: 34px; font-size: 12px; }
+.modelLabel svg { flex-shrink: 0; }
+.modelLabel span, .reference > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.reference { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 12px; }
+.reference img { flex-shrink: 0; width: 44px; height: 44px; border-radius: 6px; object-fit: contain; background: var(--canvas-soft); }
+.reference > span { flex: 1; }
+.reference button { display: grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px; border-radius: 6px; }
+.reference button:hover { background: var(--canvas-soft); }
+.result { white-space: pre-wrap; overflow-wrap: anywhere; }
+.error { color: #e77979; white-space: pre-wrap; overflow-wrap: anywhere; }

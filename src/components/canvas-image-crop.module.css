@@ -1,0 +1,13 @@
+.dialog { width: min(1000px, 94vw); height: min(820px, 92dvh); max-width: none; max-height: none; padding: 0; border: 1px solid var(--canvas-border, #45454a); border-radius: 18px; background: var(--canvas-surface, #262628); color: var(--canvas-ink, #f2f2f4); }
+.dialog::backdrop { background: #111218b8; }
+.dialog header, .dialog footer { display: flex; align-items: center; gap: 12px; padding: 12px 18px; }
+.dialog header { justify-content: space-between; height: 54px; border-bottom: 1px solid var(--canvas-border, #45454a); }
+.dialog button { padding: 8px 14px; border-radius: 8px; background: var(--canvas-soft, #ffffff12); }
+.dialog button:disabled { opacity: .4; }
+.dialog footer { min-height: 60px; }
+.dialog footer span { flex: 1; color: var(--canvas-muted, #aaa); font-size: 12px; }
+.dialog footer button:last-child { background: #dad2ff; color: #28203b; }
+.stage { height: calc(100% - 114px); display: flex; align-items: center; justify-content: center; padding: 16px; background: #19191c; overflow: hidden; }
+.image { position: relative; display: flex; max-width: 100%; max-height: 100%; touch-action: none; cursor: crosshair; overflow: hidden; }
+.image img { display: block; object-fit: contain; max-width: 100%; max-height: calc(min(820px, 92dvh) - 146px); user-select: none; }
+.selection { position: absolute; border: 1px solid white; box-shadow: 0 0 0 9999px #0008; pointer-events: none; }

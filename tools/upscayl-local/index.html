@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>AI 图像放大 · 内部工作台</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="http://127.0.0.1:3000"><img src="assets/logo.svg" alt="" width="36" height="36"><span>内部工作台</span></a>
+    <span class="connection" id="connection" role="status">正在连接本机引擎…</span>
+  </header>
+  <main>
+    <div class="heading"><div><h1>AI 图像放大</h1><p>放大产品图片，仔细检查每一处细节。</p></div><span class="local-note">图片仅在这台电脑处理</span></div>
+    <div class="workspace">
+      <aside class="controls" aria-label="放大设置">
+        <div class="section-title"><h2>选择图片</h2><span>JPG · PNG · WebP</span></div>
+        <button type="button" class="upload" id="choose">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+          <strong id="upload-label">点击或拖入图片</strong><span id="file-info">单张不超过 20 MB / 600 万像素</span>
+        </button>
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <button class="text-button" id="sample" type="button">使用示例图片</button>
+        <fieldset><legend>放大倍数</legend><div class="segments"><button type="button" data-scale="2" aria-pressed="false">2 倍</button><button type="button" data-scale="4" aria-pressed="true">4 倍</button></div><p id="dimensions" class="hint">保持原始比例，输出 PNG 格式。</p></fieldset>
+        <label class="field-label" for="model">放大模型</label>
+        <select id="model"><option value="standard">标准 · 细节优先</option><option value="lite">轻量 · 速度优先</option></select>
+        <p class="hint">AI 会推测细节，下载前请核对文字与产品结构。</p>
+        <button type="button" id="start" class="primary" disabled>开始放大</button>
+        <div id="progress-area" hidden><div class="progress-heading"><span id="status-text">等待处理</span><span id="percent"></span></div><progress id="progress" max="100" value="0" aria-label="放大进度"></progress><button type="button" class="text-button" id="cancel">取消处理</button></div>
+        <p id="error" role="alert" hidden></p>
+        <div class="engine"><span>本机处理设备</span><strong id="gpu">正在检测…</strong><span id="engine-version"></span></div>
+      </aside>
+      <section class="comparison" aria-label="图片前后对比">
+        <div class="comparison-toolbar"><h2>前后对比</h2><div><button type="button" class="text-button" id="zoom" aria-pressed="false" disabled>查看 100% 细节</button><a id="download" class="download" hidden download>下载高清图片</a></div></div>
+        <div class="image-grid">
+          <figure><figcaption><strong>原图</strong><span id="before-size">等待上传</span></figcaption><div class="image-stage" id="before-stage"><div class="empty" id="before-empty"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="7" y="8" width="34" height="32" rx="3"/><circle cx="17" cy="18" r="3"/><path d="m8 34 10-10 7 6 6-7 10 13"/></svg><p>选择一张想放大的图片</p></div><img id="before" alt="放大前的原图" hidden></div></figure>
+          <figure><figcaption><strong>放大后</strong><span id="after-size">处理完成后显示</span></figcaption><div class="image-stage" id="after-stage"><div class="empty" id="after-empty"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M29 7h12v12M41 7 27 21M19 41H7V29M7 41l14-14"/><path d="M21 9H9v12m18 18h12V27" opacity=".5"/></svg><p>高清图片会出现在这里</p></div><img id="after" alt="AI 放大后的图片" hidden></div></figure>
+        </div>
+        <div class="result-line" id="result" role="status" aria-live="polite">放大后可并排检查细节，并下载完整尺寸的图片。</div>
+      </section>
+    </div>
+    <footer><span>Upscayl 本地测试 · <a href="https://github.com/upscayl/upscayl/tree/v2.15.0" target="_blank" rel="noreferrer">官方源码</a> · <a href="api/license" target="_blank">AGPL-3.0 许可证</a></span><span>测试文件保存在本机测试目录</span></footer>
+  </main>
+</body>
+</html>

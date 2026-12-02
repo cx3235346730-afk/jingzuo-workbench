@@ -1,0 +1,11 @@
+.cover { position: relative; overflow: hidden; isolation: isolate; }
+.media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.loading { opacity: 0; }
+.ready { opacity: 1; transition: opacity 180ms ease; }
+.placeholder { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; padding: 20px; color: var(--studio-muted); font-size: 12px; }
+.videoBadge { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 5px; color: #fff; font-size: 11px; pointer-events: none; }
+.statusBadge { position: absolute; left: 12px; bottom: 12px; color: #fff; font-size: 11px; }
+.videoBadge, .statusBadge { filter: drop-shadow(0 0 1px #000) drop-shadow(0 1px 2px #000d); }
+.spinner { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } .ready { transition: none; } }

@@ -1,0 +1,17 @@
+{
+  "accountKey": "", "accountText": "", "shopText": "", "productMode": "catalog",
+  "createUrl": "", "historyUrl": "",
+  "receiptAttribute": "", "taskAttribute": "", "outputAttribute": "", "referenceAttribute": "",
+  "states": {"ready": [], "pending": [], "failed": []},
+  "selectors": {
+    "account": "", "shop": "", "formReady": "", "historyReady": "", "challenge": "",
+    "productInput": "", "productOption": "", "selectedProduct": "", "prompt": "",
+    "preferencesButton": "", "countOptions": "", "selectedCount": "", "durationInput": "",
+    "resolutionValue": "", "ratioValue": "", "audioOn": "",
+    "modelMenu": "", "modelOptions": "", "selectedModel": "",
+    "videoTab": "", "referenceVideoForm": "",
+    "files": "", "uploadedAsset": "", "referenceInput": "", "submit": "", "receipt": "",
+    "taskRows": "", "rowProduct": "", "state": "", "resultsComplete": "",
+    "outputs": "", "exportButton": "", "diagnosticRegion": ""
+  }
+}

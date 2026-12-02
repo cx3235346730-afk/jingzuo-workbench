@@ -1,0 +1,146 @@
+.page { --home-showcase-width: 1360px; --home-showcase-gutter: 5vw; --home-showcase-copy: .75fr; background: var(--studio-bg); color: var(--studio-ink); width: 100%; font-family: var(--studio-font); }
+.headerAction { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-height: 44px; padding: 12px 24px; border: 0; border-radius: 999px; background: var(--studio-gradient); color: var(--studio-action-ink); font-size: 12px; font-weight: 650; line-height: 1.5; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+.page .editorial, .page .toolsSection, .page .footer { background: var(--studio-bg); color: var(--studio-ink); }
+.page .filmThumb { border-radius: 14px; }
+.page .previewDialog { border-radius: 16px; border-color: var(--studio-border); background: var(--studio-surface); color: var(--studio-ink); }
+.page .footerTop > p { color: var(--studio-ink); }
+.page .footerBottom { border-color: var(--studio-border); color: var(--studio-muted); }
+.page .footerLinks > a { color: var(--studio-muted); }
+.hero { position: relative; z-index: 2; height: 100svh; min-height: 620px; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at center, #273747, #080a0c); color: #fff; }
+.media, .video, .shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.media { z-index: -3; }
+.video { object-fit: cover; opacity: 0; transition: opacity 1s ease; }
+.activeVideo { opacity: 1; }
+.shade { z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.4) 0%, rgba(0,0,0,.06) 30%, rgba(0,0,0,.14) 58%, rgba(0,0,0,.67) 100%), linear-gradient(90deg, rgba(0,0,0,.15), transparent 70%); }
+.header { display: flex; align-items: center; gap: 48px; padding: 25px 5%; position: fixed; inset: 0 0 auto; z-index: 70; color: #fff; transition: background .3s, color .3s, padding .3s; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+.brandSymbol { width: 35px; height: 35px; border: 2px solid white; border-radius: 50%; display: grid; place-items: center; transform: rotate(-30deg); }
+.brandSymbol::before { content: ""; position: absolute; width: 22px; height: 22px; border: 1px solid white; border-radius: 50%; }
+.brandSymbol span { width: 11px; height: 11px; border: 2px solid white; border-radius: 50%; }
+.brandName { font-size: 24px; font-weight: 850; letter-spacing: 3px; line-height: 1.1; }
+.brandName > span { display: block; font-size: 7px; letter-spacing: 1.4px; margin-top: 5px; font-weight: 400; }
+.desktopNav { display: flex; gap: 40px; margin-left: 28px; align-items: center; }
+.desktopNav a { font-size: 13px; color: rgba(255,255,255,.75); text-decoration: none; position: relative; padding: 10px 0; transition: color .2s; }
+.desktopNav a:hover, .desktopNav .current { color: #fff; }
+.current::after { content: ""; width: 16px; height: 2px; background: #fff; position: absolute; bottom: 0; left: calc(50% - 8px); }
+.createLink { margin-left: auto; display: flex; align-items: center; gap: 16px; font-size: 12px; text-decoration: none; border: 1px solid rgba(255,255,255,.4); padding: 11px 20px; transition: background .2s; }
+.createLink:hover { background: rgba(255,255,255,.15); }
+.center { position: absolute; top: 49%; left: 50%; width: 90%; transform: translate(-50%, -50%); text-align: center; animation: appear .8s both; }
+.eyebrow { font-size: 10px; letter-spacing: 4px; margin-bottom: 25px; color: rgba(255,255,255,.8); }
+.center h1 { font-size: clamp(50px, 6.2vw, 100px); line-height: 1.3; font-weight: 950; letter-spacing: -3px; font-style: italic; text-shadow: 0 3px 25px rgba(0,0,0,.2); margin: 0; }
+.tagline { font-size: 12px; font-weight: 600; letter-spacing: 6px; margin: 20px 0 0; }
+.headerAction:hover { filter: brightness(1.08); }
+.sideLabel { position: absolute; right: 25px; top: 44%; writing-mode: vertical-rl; font-size: 8px; letter-spacing: 3px; color: rgba(255,255,255,.55); }
+.bottom { position: absolute; bottom: 43px; left: 5%; right: 5%; display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; }
+.filmInfo { display: flex; align-items: center; gap: 22px; min-width: 270px; }
+.filmNumber { font-size: 30px; font-weight: 300; letter-spacing: -1px; }
+.filmNumber > span { font-size: 11px; color: rgba(255,255,255,.5); letter-spacing: 0; }
+.filmInfo p { font-size: 13px; font-weight: 500; letter-spacing: 1px; margin-bottom: 6px; }
+.filmInfo div > span { font-size: 8px; letter-spacing: 1.5px; color: rgba(255,255,255,.5); }
+.switcher { display: flex; gap: 14px; width: 300px; }
+.switcher button { flex: 1; padding: 6px 0 0; border: none; background: none; text-align: left; color: rgba(255,255,255,.4); cursor: pointer; font-size: 10px; }
+.switcher .selected, .switcher button:hover { color: white; }
+.track { display: block; height: 2px; margin-top: 12px; width: 100%; background: rgba(255,255,255,.25); position: relative; overflow: hidden; }
+.track progress { display: block; appearance: none; border: 0; background: transparent; width: 100%; height: 2px; }
+.track progress::-webkit-progress-bar { background: transparent; }
+.track progress::-webkit-progress-value { background: white; }
+.track progress::-moz-progress-bar { background: white; }
+.controls { display: flex; gap: 12px; min-width: 270px; justify-content: flex-end; }
+.controls button, .menuButton { background: none; color: white; border: 1px solid rgba(255,255,255,.35); width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; transition: background .2s; }
+.controls button:hover { background: rgba(255,255,255,.16); }
+.menuButton { display: none; }
+.mobileNav { display: none; }
+.error { position: absolute; bottom: 115px; width: 100%; text-align: center; font-size: 13px; }
+.footer { padding: 60px 5% 30px; display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; background: #090b0d; }
+.footer a { font-size: 22px; font-weight: 850; letter-spacing: -1px; text-decoration: none; line-height: 1; }
+.footer a span { display: block; font-size: 9px; font-weight: 400; letter-spacing: 4px; margin-top: 7px; }
+.footer p { font-size: 12px; letter-spacing: 2px; color: #aaa; }
+.footer > span { font-size: 9px; color: #777; }
+.page a:focus-visible, .page button:focus-visible { outline: 2px solid white; outline-offset: 6px; }
+.logoMark { width: 38px; height: 38px; flex-shrink: 0; }
+.scrolledHeader { color: #171717; background: rgba(255,255,255,.97); border-bottom: 1px solid #e8e8e8; padding-top: 18px; padding-bottom: 18px; backdrop-filter: blur(18px); }
+.scrolledHeader .desktopNav a { color: #707070; }
+.scrolledHeader .desktopNav a:hover, .scrolledHeader .desktopNav .current { color: #171717; }
+.scrolledHeader .current::after { background: #171717; }
+.scrolledHeader .createLink { border-color: #bdbdbd; }
+.scrolledHeader .createLink:hover { background: #efefef; }
+.scrolledHeader .menuButton { color: #171717; }
+.skipLink { position: fixed; left: 20px; top: -100px; z-index: 100; background: white; color: black; padding: 14px; }
+.skipLink:focus { top: 20px; }
+.editorial { background: #fff; color: #161616; padding: 68px max(5%, calc((100% - 1360px) / 2)); scroll-margin-top: 88px; }
+.sectionIntro { text-align: left; margin: 0 auto 34px; }
+.sectionIntro > span, .toolsIntro > span { font-size: 10px; letter-spacing: 2.5px; color: #727272; }
+.sectionIntro h2 { font-size: clamp(28px, 3vw, 46px); font-weight: 700; letter-spacing: -1.8px; line-height: 1.4; margin: 17px 0; }
+.sectionIntro p { font-size: 13px; line-height: 1.9; color: #777; }
+.filmGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 26px 22px; max-width: 1360px; margin: auto; }
+.filmCard { text-align: left; padding: 0; color: inherit; border: 0; background: none; cursor: pointer; }
+.filmThumb { aspect-ratio: 16/9; position: relative; overflow: hidden; background: #202124; }
+.filmThumb::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent,rgba(0,0,0,.35)); }
+.filmThumb video { width: 100%; height: 100%; object-fit: cover; transition: transform .7s; }
+.filmCard:hover video, .filmCard:focus-visible video { transform: scale(1.025); }
+.playBadge { position: absolute; z-index: 1; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 52px; height: 52px; display: grid; place-items: center; border: 1px solid #ffffff88; border-radius: 50%; color: white; background: #0002; backdrop-filter: blur(6px); transition: background .25s; }
+.filmCard:hover .playBadge, .filmCard:focus-visible .playBadge { background: #ffffff; color: #171717; }
+.filmCategory { position: absolute; bottom: 16px; left: 18px; color: white; font-size: 10px; letter-spacing: 2px; z-index: 1; }
+.filmCaption { display: flex; align-items: center; gap: 12px; padding: 18px 0 0; }
+.filmCaption > span { font-size: 10px; color: #777; }
+.filmCaption h3 { font-size: 15px; font-weight: 550; margin: 0; }
+.filmCaption > svg { margin-left: auto; }
+.toolsSection { background: #f4f4f2; color: #171717; padding: 100px 8%; display: grid; grid-template-columns: 1fr 1fr; gap: 12%; }
+.toolsIntro h2 { margin: 22px 0; font-size: clamp(32px,3.5vw,55px); letter-spacing: -2px; font-weight: 650; line-height: 1.35; }
+.toolsIntro > p { color: #777; font-size: 13px; margin-bottom: 36px; }
+.toolsIntro > a { display: inline-flex; align-items: center; gap: 30px; font-size: 13px; padding: 14px 0; border-bottom: 1px solid #171717; text-decoration: none; }
+.toolList { border-top: 1px solid #d3d3d0; }
+.toolList > a { display: flex; align-items: center; padding: 25px 0; gap: 24px; border-bottom: 1px solid #d3d3d0; text-decoration: none; }
+.toolList > a > span { color: #888; font-size: 10px; }
+.toolList h3 { font-weight: 550; font-size: 20px; margin: 0 0 7px; }
+.toolList p { font-size: 11px; color: #777; }
+.toolList svg:not([data-spotlight-overlay]) { margin-left: auto; transition: transform .25s; }
+.toolList a:hover svg:not([data-spotlight-overlay]), .toolList a:focus-visible svg:not([data-spotlight-overlay]) { transform: translate(3px,-3px); }
+.footer { display: block; padding: 80px 6% 25px; }
+.footerTop { display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; padding-bottom: 65px; }
+.footer .footerWordmark { font-size: clamp(32px,5vw,72px); letter-spacing: -.04em; }
+.footer .footerWordmark span { font-size: 11px; letter-spacing: 3px; margin-top: 17px; }
+.footerTop > p { font-size: clamp(22px,2.4vw,36px); line-height: 1.2; font-weight: 600; letter-spacing: -1px; color: #fff; }
+.footer .footerAction { display: flex; align-items: center; gap: 18px; border-bottom: 1px solid #777; padding-bottom: 13px; font-size: 12px; font-weight: 400; letter-spacing: 0; }
+.footerBottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 25px; border-top: 1px solid #ffffff26; font-size: 10px; color: #909090; }
+.footer .footerBottom > a { font-size: 10px; font-weight: 400; letter-spacing: 0; }
+.previewDialog { width: min(1100px,92vw); padding: 22px; border: 1px solid #ffffff30; background: #101010; color: #fff; max-height: 90svh; margin: auto; }
+.previewDialog::backdrop { background: #000c; backdrop-filter: blur(10px); }
+.previewHeader { display: flex; justify-content: space-between; align-items: center; padding-bottom: 17px; font-size: 12px; letter-spacing: 1px; }
+.previewHeader button { padding: 8px; cursor: pointer; }
+.previewDialog video { width: 100%; max-height: 70svh; background: #000; }
+.previewDialog p { font-size: 9px; letter-spacing: 2px; color: #aaa; padding-top: 15px; }
+.editorial :is(a,button):focus-visible, .toolsSection :is(a,button):focus-visible { outline-color: #171717; }
+/* The film hero and footer retain their cinematic canvas in both themes. */
+:global(.dark) .editorial { background: var(--studio-surface); color: var(--studio-ink); }
+:global(.dark) .toolsSection { background: var(--studio-bg); color: var(--studio-ink); }
+:global(.dark) .sectionIntro > span,
+:global(.dark) .sectionIntro p,
+:global(.dark) .filmCaption > span,
+:global(.dark) .toolsIntro > span,
+:global(.dark) .toolsIntro > p,
+:global(.dark) .toolList > a > span,
+:global(.dark) .toolList p { color: var(--studio-muted); }
+:global(.dark) .toolList,
+:global(.dark) .toolList > a { border-color: var(--studio-border); }
+:global(.dark) .toolsIntro > a { border-color: var(--studio-ink); }
+:global(.dark) .editorial :is(a,button):focus-visible,
+:global(.dark) .toolsSection :is(a,button):focus-visible { outline-color: var(--studio-ink); }
+@media (max-width: 1000px) { .desktopNav { gap: 24px; } .header { gap: 24px; } .toolsSection { gap: 7%; padding: 80px 6%; } }
+@media (max-width: 700px) {
+  .header { padding: 23px 6%; } .scrolledHeader { padding: 16px 6%; } .mobileNav { position: fixed; z-index: 80; }
+  .editorial { padding: 38px 6%; } .sectionIntro { margin-bottom: 28px; }
+  .filmGrid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 18px; }
+  .filmCaption { gap: 8px; padding-top: 12px; } .filmCaption h3 { font-size: 13px; } .filmCaption > svg { width: 15px; }
+  .playBadge { width: 34px; height: 34px; } .playBadge svg { width: 15px; }
+  .filmCategory { font-size: 8px; letter-spacing: 1px; bottom: 10px; left: 10px; }
+  .toolsSection { grid-template-columns: 1fr; gap: 50px; padding: 65px 6%; }
+  .footer { padding: 60px 6% 25px; } .footerTop { flex-wrap: wrap; padding-bottom: 45px; gap: 35px; }
+  .footer .footerWordmark { font-size: 36px; letter-spacing: -.04em; } .footerTop > p { font-size: 22px; } .footer .footerAction { width: max-content; }
+  .footerBottom { flex-wrap: wrap; gap: 18px; } .footerBottom > span:nth-child(2) { display: none; } .previewDialog { padding: 14px; }
+}
+@keyframes appear { from { opacity: 0; filter: blur(5px); } to { opacity: 1; filter: blur(0); } }
+@media (max-width: 1000px) { .header { gap: 20px; } .desktopNav { gap: 25px; margin-left: 10px; } .filmInfo, .controls { min-width: 180px; } .switcher { width: 250px; } }
+@media (max-width: 700px) { .hero { min-height: 580px; } .header { padding: 25px 6%; } .brandName { font-size: 21px; } .desktopNav, .createLink { display: none; } .menuButton { display: grid; margin-left: auto; border: 0; } .mobileNav { display: flex; flex-direction: column; position: absolute; inset: 85px 5% auto; background: rgba(10,14,18,.95); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.15); z-index: 6; padding: 14px 24px; } .mobileNav a { padding: 18px 0; font-size: 14px; text-decoration: none; display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.1); } .mobileNav a:last-child { border: 0; } .center { top: 46%; } .center h1 { font-size: clamp(40px, 10vw, 65px); letter-spacing: -2px; } .eyebrow { font-size: 8px; letter-spacing: 2.5px; } .tagline { font-size: 9px; letter-spacing: 3px; } .sideLabel { display: none; } .bottom { bottom: 28px; left: 6%; right: 6%; flex-wrap: wrap; gap: 26px; } .filmInfo { order: 0; min-width: 0; gap: 16px; } .controls { order: 1; min-width: 0; margin-left: auto; gap: 8px; } .controls button { width: 35px; height: 35px; } .switcher { order: 2; width: 100%; gap: 18px; } .footer { padding: 40px 6%; flex-wrap: wrap; } .footer p { font-size: 10px; } .footer > span { width: 100%; } }
+@media (max-width: 700px) { .headerAction { gap: 8px; padding: 10px 14px; } }
+@media (prefers-reduced-motion: reduce) { .video, .filmThumb video, .playBadge, .toolList svg { transition: none; } .center { animation: none; } .filmCard:hover video, .filmCard:focus-visible video, .toolList a:hover svg:not([data-spotlight-overlay]), .toolList a:focus-visible svg:not([data-spotlight-overlay]) { transform: none; } }

@@ -1,0 +1,126 @@
+/* A quiet, neutral creative workspace with high-contrast controls. */
+:root {
+  --studio-bg: #ffffff;
+  --studio-surface: #ffffff;
+  --studio-ink: #121415;
+  --studio-muted: #626669;
+  --studio-border: #d5d6d7;
+  --studio-divider: #e5e6e8;
+  --studio-soft: #f2f3f3;
+  --studio-accent: #086f70;
+  --studio-accent-soft: #eafbf9;
+  --studio-section-label: #2377a8;
+  --studio-sidebar: #f6f6f6;
+  --studio-workspace-fill: linear-gradient(180deg, #f6f6f6, #f7f8fb 78vh);
+  --studio-gradient: linear-gradient(110deg, #b2e8e4, #c0eeeb);
+  --studio-highlight: linear-gradient(110deg, #121415, #27292a);
+  --studio-title-spectrum: linear-gradient(105deg, #994324 0%, #884564 55%, #634c9c 100%);
+  --studio-action-ink: #103e3f;
+  --studio-spot-cyan: var(--studio-accent);
+  --studio-spot-blue: #4e60ad;
+  --studio-spot-violet: #7750a7;
+  --primary: #25262a;
+  --primary-foreground: #fff;
+  --ring: var(--studio-accent);
+  --qyh-brand-accent-ink: var(--studio-action-ink);
+  --qyh-brand-gradient: var(--studio-gradient);
+}
+
+.dark {
+  --studio-bg: #121415;
+  --studio-surface: #242424;
+  --studio-ink: #f6f6f7;
+  --studio-muted: #b7b8ba;
+  --studio-border: #3e3e40;
+  --studio-divider: #303031;
+  --studio-soft: #343435;
+  --studio-accent: #48c7c4;
+  --studio-accent-soft: #103a3a;
+  --studio-section-label: var(--studio-accent);
+  --studio-sidebar: #1a1a1a;
+  --studio-workspace-fill: linear-gradient(180deg, #1b1b1b, #151515 78vh);
+  --studio-gradient: linear-gradient(110deg, #48c7c4, #54cfca);
+  --studio-highlight: linear-gradient(110deg, #fff, #e5e5e5);
+  --studio-title-spectrum: linear-gradient(105deg, #ffd4b4 0%, #f5d9e6 55%, #d8c4ff 100%);
+  --studio-action-ink: #0b2424;
+  --studio-spot-cyan: var(--studio-accent);
+  --studio-spot-blue: #a9baff;
+  --studio-spot-violet: #d6b0f4;
+  --primary: #eeeef0;
+  --primary-foreground: #171719;
+  --ring: var(--studio-accent);
+  --qyh-brand-accent-ink: var(--studio-action-ink);
+  --background: var(--studio-bg);
+  --card: var(--studio-surface);
+  --popover: var(--studio-surface);
+  --foreground: var(--studio-ink);
+  --muted: var(--studio-soft);
+  --muted-foreground: var(--studio-muted);
+  --border: var(--studio-border);
+  --input: var(--studio-border);
+}
+
+.studio-app::before { background: none; }
+.studio-app .studio-sidebar { background: var(--studio-sidebar); border: 0; border-right: 1px solid var(--studio-divider); }
+.studio-app .studio-tool-menu, .studio-app .studio-rail-recents { border: 0; }
+.studio-app .studio-space-label { color: var(--studio-section-label); }
+.studio-app .studio-space-label small { color: var(--studio-muted); }
+.studio-app .studio-sidebar :is(.studio-new, .studio-nav-item, .studio-tool-menu summary, .studio-rail-recents > button) { border: 0; border-radius: 0; background: transparent; }
+.studio-app .studio-sidebar .studio-new { color: var(--studio-ink); }
+.studio-app .studio-sidebar :is(.studio-new, .studio-nav-item, .studio-tool-menu summary, .studio-rail-recents > button):hover { color: var(--studio-ink); background: transparent; text-decoration: underline; text-underline-offset: 4px; }
+.studio-app .studio-sidebar .studio-nav-item.is-active { background: transparent; color: var(--studio-accent); }
+.studio-app .studio-nav-item.is-active::after { left: 7px; height: 18px; background: var(--studio-gradient); }
+.studio-app .studio-nav-item.is-active > svg { color: var(--studio-spot-cyan); }
+.studio-app .studio-button { border-radius: 9px; }
+.studio-app .studio-button.primary { background: var(--studio-gradient); color: var(--studio-action-ink); }
+.studio-app .studio-dialog, .studio-app .studio-settings-card, .studio-app .studio-tool-surface { border-radius: 14px; }
+.studio-app .studio-record-card { border: 0; border-radius: 0; background: transparent; }
+.studio-app .studio-record-card .studio-favorite { border: 0; border-radius: 0; background: transparent; color: #fff; }
+.studio-app .studio-record-card .studio-favorite svg { filter: drop-shadow(0 0 1px #000) drop-shadow(0 1px 2px #000d); }
+.studio-app .studio-record-card .studio-favorite.is-selected { color: #ffdf80; }
+.studio-app .studio-records.is-list .studio-favorite { color: var(--studio-ink); }
+.studio-app .studio-records.is-list .studio-favorite svg { filter: none; }
+.studio-app .qyh-chat-composer { background: var(--studio-surface); border-color: var(--studio-border); }
+.studio-app .qyh-chat-composer:focus-within { border-color: var(--studio-spot-cyan) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--studio-spot-cyan) 14%, transparent) !important; }
+.studio-app .studio-tool-surface button[data-video-action][data-preferred="true"] { background: var(--studio-gradient) !important; color: var(--studio-action-ink) !important; border-color: transparent; }
+.studio-app :focus-visible { outline-color: var(--studio-spot-cyan); }
+
+.studio-app:not(.is-canvas-fullscreen) .studio-body {
+  min-height: 100dvh;
+  background: var(--studio-workspace-fill);
+}
+.dark .studio-app .qyh-chat-composer { background: var(--studio-soft); border-color: var(--studio-accent); }
+
+@media (min-width: 1200px) {
+  .studio-app { --studio-primary-rail: 70px; --studio-rail-width: 276px; }
+  .studio-app .studio-sidebar [data-primary-destination] { display: none; }
+  .studio-app .studio-sidebar .studio-tool-menu { margin-top: 0; border-top: 1px solid var(--studio-divider); }
+  .studio-app .studio-sidebar .studio-tool-menu .studio-nav-item { padding-inline: 10px; }
+  .studio-app .studio-sidebar {
+    left: var(--studio-primary-rail);
+    top: calc(var(--studio-site-height) + 12px);
+    width: calc(var(--studio-rail-width) - var(--studio-primary-rail));
+    padding-inline: 16px;
+    border-radius: 16px 0 0 0;
+  }
+  .studio-app:not(.is-canvas-fullscreen) { padding-top: calc(var(--studio-site-height) + 12px); }
+  .studio-app:not(.is-canvas-fullscreen) .studio-body {
+    padding-top: 0;
+    min-height: calc(100dvh - var(--studio-site-height) - 12px);
+    border-top-right-radius: 16px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root:not(.dark) .studio-app:not(.is-canvas-fullscreen) { padding-right: 14px; padding-bottom: 12px; }
+  :root:not(.dark) .studio-app .studio-sidebar { bottom: 12px; border-bottom-left-radius: 16px; }
+  :root:not(.dark) .studio-app:not(.is-canvas-fullscreen) .studio-body { min-height: calc(100dvh - var(--studio-site-height) - 24px); border-bottom-right-radius: 16px; }
+}
+
+@media (max-width: 1000px) {
+  .studio-app .studio-nav-scrim { background: var(--studio-bg); backdrop-filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-app .studio-new { transition: none; }
+}

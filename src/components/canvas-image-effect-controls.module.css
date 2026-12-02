@@ -1,0 +1,12 @@
+.controls { margin: 0 0 20px; padding: 0; border: 0; min-width: 0; color: var(--canvas-ink); }
+.controls legend { width: 100%; margin-bottom: 14px; font-size: 12px; font-weight: 600; }
+.controls label { display: block; margin-top: 12px; font-size: 11px; line-height: 1.6; color: var(--canvas-muted); }
+.controls select { display: block; width: 100%; min-height: 38px; margin-top: 6px; padding: 7px 10px; border: 1px solid var(--canvas-border); border-radius: 8px; font: inherit; outline-offset: 3px; }
+.controls textarea { display: block; width: 100%; min-height: 92px; height: 92px !important; margin-top: 6px; padding: 10px; border: 1px solid var(--canvas-border); border-radius: 8px; outline-offset: 3px; }
+.controls p { margin: 12px 0 0; font-size: 11px; line-height: 1.8; color: var(--canvas-muted); }
+.controls .range { margin-top: 16px; }
+.range output { float: right; color: var(--canvas-ink); font-variant-numeric: tabular-nums; }
+.range input { display: block; width: 100%; margin: 10px 0 6px; accent-color: #91a9e8; cursor: pointer; }
+.range small { font-size: 10px; }
+.controls:disabled { opacity: .55; }
+.controls select:focus-visible, .controls textarea:focus-visible, .range input:focus-visible { outline: 2px solid var(--canvas-muted); }

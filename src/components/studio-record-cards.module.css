@@ -1,0 +1,34 @@
+.records { align-items: start; }
+.reviewBadge { display: inline-flex; width: fit-content; align-items: center; color: var(--studio-ink); font-size: 12px; font-weight: 500; line-height: 1.5; border-radius: 4px; padding: 3px 6px; background: var(--studio-soft); }
+:global(.studio-record-caption) > .reviewBadge { margin-top: 7px; color: var(--studio-ink); }
+.reviewBadge[data-status="needs-revision"], .reviewBadge[data-status="unavailable"] { border: 1px solid var(--studio-border); }
+.imageReview { padding-block: 16px; margin-block: 12px; border-block: 1px solid var(--studio-border); }
+.imageReview dl { display: grid; gap: 10px; margin-bottom: 16px; }
+.imageReview dl > div { display: flex; gap: 14px; flex-wrap: wrap; }
+.imageReview dt { color: var(--studio-muted); font-size: 13px; }
+.imageReview dd { color: var(--studio-ink); font-size: 13px; overflow-wrap: anywhere; }
+.imageReview p, .imageReview small { color: var(--studio-muted); font-size: 13px; line-height: 1.8; margin-top: 9px; overflow-wrap: anywhere; }
+.imageReview .resolutionNotice { color: var(--studio-ink); }
+.libraryGrid:global(.studio-records):not(.list) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 761px) { .libraryGrid:global(.studio-records):not(.list) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .libraryGrid:global(.studio-records):not(.list) { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+.videoCard:global(.studio-record-card) { transform: none; box-shadow: none; }
+:global(.studio-app) .videoCard:global(.studio-record-card) { border: 1px solid var(--studio-border); border-radius: 12px; background: var(--studio-surface); }
+.videoCard :global(.studio-record-open) { position: relative; display: block; width: 100%; }
+.videoCard :global(.studio-record-image) { width: 100%; height: auto; aspect-ratio: 9 / 16; }
+.videoCard :global(.studio-record-image) :is(img, video) { object-fit: contain; }
+/* Keep all records selectable without laying out/painting offscreen video trees. */
+.libraryGrid:not(.list) .videoCard { aspect-ratio: 9 / 16; content-visibility: auto; }
+.libraryGrid:not(.list) .videoCard :global(.studio-record-open),
+.libraryGrid:not(.list) .videoCard :global(.studio-record-image) { height: 100%; }
+.videoCard :global(.studio-record-caption) { position: absolute; inset: auto 0 0; z-index: 1; padding: 32px 14px 14px; background: linear-gradient(transparent, #000d); color: #fff; text-align: left; pointer-events: none; }
+.videoCard :global(.studio-record-caption) > span { color: #e1e4ec; }
+.videoCard :global([data-record-detail]) { opacity: 0; transition: opacity 160ms ease-out; }
+.videoCard:is(:hover, :focus-within) :global([data-record-detail]) { opacity: 1; }
+.videoCard :global(.studio-record-image) > :global([data-record-detail]) { bottom: 88px; }
+.list .videoCard :global(.studio-record-open) { display: block; }
+.list .videoCard :global(.studio-record-image) { width: 92px; height: auto; }
+.list .videoCard :global(.studio-record-caption) { inset: 0 48px 0 106px; display: flex; flex-direction: column; justify-content: center; padding: 12px 0; background: none; color: var(--studio-ink); }
+.list .videoCard :global(.studio-record-caption) > span { color: var(--studio-muted); }
+.list .videoCard :global(.studio-record-image) > :global([data-record-detail]) { display: none; }
+@media (prefers-reduced-motion: reduce) { .videoCard :global([data-record-detail]) { transition: none; } }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "境作 TVC 广告导演"
+  short_description: "产品证据、品牌创意、导演分镜、声音设计与可执行 TVC 视频提示词"
+  default_prompt: "使用 $jingzuo-tvc-master，根据产品资料与选定时长完成专业 TVC 创意方案及可执行分镜提示词。"

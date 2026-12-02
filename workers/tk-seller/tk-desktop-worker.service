@@ -1,0 +1,20 @@
+[Unit]
+Description=Symphony A-shop desktop video worker
+After=network-online.target display-manager.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=seller
+WorkingDirectory=/opt/tk-seller
+EnvironmentFile=/home/seller/symphony-data/canvas-3019/site.env
+EnvironmentFile=/home/seller/symphony-data/canvas-3019/desktop.env
+ExecStart=/usr/local/bin/node /opt/tk-seller/desktop.mjs serve
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=graphical.target
+

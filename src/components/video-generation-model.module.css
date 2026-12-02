@@ -1,0 +1,3 @@
+.model { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 12px 0; color: var(--studio-ink); font-size: 12px; line-height: 1.6; }
+.model > span { flex-shrink: 0; color: var(--studio-muted); }
+.model > strong { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }

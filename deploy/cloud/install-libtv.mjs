@@ -1,0 +1,25 @@
+import { execFile } from "node:child_process";
+import { copyFile, chmod, mkdir, mkdtemp, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { promisify } from "node:util";
+
+if (process.platform !== "linux") throw new Error("Run the LibTV installer inside the Linux build image.");
+const destination = process.argv[2];
+if (!destination || !path.isAbsolute(destination)) throw new Error("An absolute destination is required.");
+const response = await fetch("https://api2.liblib.art/api/www/landing-activities/getById?id=240", { signal: AbortSignal.timeout(30_000) });
+if (!response.ok) throw new Error(`LibTV installation metadata returned ${response.status}`);
+const metadata = JSON.parse((await response.json()).data.linkUrl);
+const url = new URL(metadata.install.shell);
+if (url.protocol !== "https:" || url.hostname !== "liblibai-web-static.liblib.cloud" || !url.pathname.endsWith(".sh")) throw new Error("Review the unexpected LibTV installer origin.");
+const installer = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+if (!installer.ok) throw new Error(`LibTV installer returned ${installer.status}`);
+const temporary = await mkdtemp(path.join(os.tmpdir(), "jingzuo-libtv-"));
+const script = path.join(temporary, "install.sh");
+await writeFile(script, await installer.text());
+await promisify(execFile)("bash", [script], { env: { ...process.env, HOME: temporary, SHELL: "/bin/bash" }, timeout: 240_000, maxBuffer: 4 * 1024 * 1024 });
+await mkdir(path.dirname(destination), { recursive: true });
+await copyFile(path.join(temporary, ".libtv", "libtv"), destination);
+await chmod(destination, 0o755);
+const { stdout } = await promisify(execFile)(destination, ["--version"], { timeout: 10_000 });
+console.log(`Installed official LibTV CLI: ${stdout.trim()}`);
